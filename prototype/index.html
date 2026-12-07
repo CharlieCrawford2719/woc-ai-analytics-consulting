@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WOC Support Hub</title>
+  <style>
+    :root { --navy:#123047; --blue:#1976a8; --teal:#1fa3a3; --orange:#f08a24; --bg:#f4f7f9; --ink:#17212b; --muted:#58707f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial, sans-serif; }
+    header { background:var(--navy); color:#fff; padding:28px max(24px, calc((100vw - 1040px)/2)); }
+    header p { color:#d6e2e8; margin:8px 0 0; max-width:700px; }
+    main { max-width:1040px; margin:32px auto; padding:0 24px 40px; }
+    .notice { border-left:5px solid var(--teal); background:#fff; padding:15px 18px; color:var(--muted); border-radius:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin:24px 0; }
+    button { background:#fff; border:1px solid #d8e1e6; border-radius:14px; cursor:pointer; min-height:135px; padding:18px; text-align:left; color:var(--ink); box-shadow:0 2px 8px #12304712; }
+    button:hover, button:focus { border-color:var(--teal); box-shadow:0 4px 14px #1fa3a32b; outline:none; }
+    button strong { display:block; color:var(--navy); font-size:18px; margin-bottom:8px; }
+    .answer { background:#fff; border-radius:16px; padding:24px; box-shadow:0 2px 9px #12304712; min-height:175px; }
+    .answer h2 { margin-top:0; color:var(--navy); }
+    .badge { display:inline-block; background:#e7f6f5; color:#126e6d; border-radius:999px; font-size:13px; font-weight:bold; padding:5px 10px; }
+    .help { margin-top:20px; background:#e8f0f5; padding:18px; border-radius:12px; }
+    .help button { background:var(--navy); color:#fff; min-height:auto; padding:12px 18px; border:0; border-radius:8px; font-weight:bold; }
+    .metrics { display:flex; flex-wrap:wrap; gap:14px; margin-top:26px; }
+    .metric { background:#fff; border-radius:12px; padding:16px; min-width:180px; }
+    .metric b { color:var(--teal); display:block; font-size:24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WOC Support Hub</h1>
+    <p>Find approved answers to common questions before contacting the support team.</p>
+  </header>
+  <main>
+    <div class="notice">Demo only: this prototype uses sample content. A production WOC version would connect to approved policies, current rental inventory, and a staff escalation queue.</div>
+    <h2>What can we help with?</h2>
+    <section class="grid" aria-label="Support topics">
+      <button data-topic="rental"><strong>Rental availability</strong>Find the next step for checking gear availability.</button>
+      <button data-topic="class"><strong>Class information</strong>Get help finding the right class details.</button>
+      <button data-topic="late"><strong>Late-fee questions</strong>Understand when a staff member needs to review a fee.</button>
+      <button data-topic="contact"><strong>Still need help?</strong>Send a request to the WOC support team.</button>
+    </section>
+    <section class="answer" aria-live="polite">
+      <span class="badge">Approved-answer demo</span>
+      <h2 id="answer-title">Choose a topic to get started</h2>
+      <p id="answer-text">The Support Hub gives WOC customers a faster path to common answers and gives staff a clear place to handle exceptions.</p>
+    </section>
+    <section class="help">
+      <strong>Escalation rule:</strong> Questions involving personal information, payment, complaints, or unclear availability go directly to staff.
+      <br><br><button id="escalate">Contact WOC support</button>
+    </section>
+    <section class="metrics" aria-label="Pilot metrics">
+      <div class="metric"><b>316</b>Email tickets in the WOC dashboard</div>
+      <div class="metric"><b>&lt; 1 min</b>Pilot target for self-service answers</div>
+      <div class="metric"><b>20%</b>Target reduction in basic support contacts</div>
+    </section>
+  </main>
+  <script>
+    const answers = {
+      rental: ['Rental availability', 'To check current availability, choose your gear type and preferred dates. If the answer is uncertain or inventory has changed, the Support Hub sends the request to a WOC staff member instead of guessing.'],
+      class: ['Class information', 'The Support Hub can show approved class descriptions, locations, and preparation details. If a class date, capacity, or price is missing, staff review the request before responding.'],
+      late: ['Late-fee questions', 'The Support Hub can explain WOC’s approved late-fee policy. A staff member reviews disputes, fee-waiver requests, or any question that needs account information.'],
+      contact: ['Contact WOC support', 'Your request would enter the shared support queue with its topic and channel information. Staff can see the full context and respond without asking the customer to repeat the question.']
+    };
+    document.querySelectorAll('[data-topic]').forEach(button => button.addEventListener('click', () => {
+      const [title, text] = answers[button.dataset.topic];
+      document.querySelector('#answer-title').textContent = title;
+      document.querySelector('#answer-text').textContent = text;
+    }));
+    document.querySelector('#escalate').addEventListener('click', () => {
+      document.querySelector('#answer-title').textContent = 'Request sent to WOC support';
+      document.querySelector('#answer-text').textContent = 'In a production version, this would create a ticket in the shared support queue and notify the appropriate staff member.';
+    });
+  </script>
+</body>
+</html>
