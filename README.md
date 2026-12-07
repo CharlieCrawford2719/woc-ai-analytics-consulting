@@ -16,6 +16,12 @@ Wasatch Outfitters Collective receives customer questions through email, Instagr
 
 Launch a limited WOC Support Hub pilot. The hub gives customers approved self-service answers, sends uncertain or sensitive questions to staff, and gives managers a dashboard for ticket volume, response time, escalation reasons, and self-service resolution.
 
+## Live prototype
+
+[Open the WOC Support Hub prototype](https://charliecrawford2719.github.io/woc-ai-analytics-consulting/prototype/)
+
+The prototype demonstrates how customers can choose a common support topic, receive an approved answer, and escalate uncertain or sensitive requests to WOC staff.
+
 ## Repository guide
 
 | Folder | Artifact | How it supports the recommendation |
